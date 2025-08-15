@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <title>Visor del Menú - Pantalla Completa</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html, body {
+      width: 100%;
+      height: 100%;
+      background-color: #000;
+      font-family: 'Segoe UI', sans-serif;
+      overflow: hidden;
+    }
+
+    header {
+      position: fixed;
+      top: 20px;
+      right: 20px;
+      z-index: 10;
+    }
+
+    select {
+      padding: 10px 14px;
+      font-size: 14px;
+      border: none;
+      border-radius: 6px;
+      background-color: #ffffffcc;
+      color: #333;
+      cursor: pointer;
+    }
+
+    main {
+      width: 100vw;
+      height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      position: relative;
+    }
+
+    .carousel-container {
+      width: 100%;
+      height: 100%;
+      position: relative;
+    }
+
+    .carousel-container img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      transition: opacity 0.3s ease;
+    }
+
+    .arrow {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      background: rgba(255, 255, 255, 0.1);
+      border: none;
+      font-size: 2rem;
+      color: white;
+      padding: 10px 16px;
+      border-radius: 50%;
+      cursor: pointer;
+      transition: background 0.3s;
+      z-index: 5;
+    }
+
+    .arrow:hover {
+      background: rgba(255, 255, 255, 0.3);
+    }
+
+    .left {
+      left: 20px;
+    }
+
+    .right {
+      right: 20px;
+    }
+
+    .indicator {
+      position: absolute;
+      bottom: 20px;
+      right: 30px;
+      background: rgba(0, 0, 0, 0.5);
+      padding: 5px 10px;
+      border-radius: 8px;
+      font-size: 13px;
+      color: white;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <select id="imageSelector">
+      <option value="1">Barbacoa</option>
+      <option value="2">Helados</option>
+      <option value="3">Cócteles</option>
+      <option value="4">Cervezas</option>
+      <option value="5">Micheladas</option>
+    </select>
+  </header>
+
+  <main>
+    <div class="carousel-container">
+      <button class="arrow left" id="prevBtn">&#8592;</button>
+      <img id="imageViewer" src="" alt="Visor de imagen" />
+      <button class="arrow right" id="nextBtn">&#8594;</button>
+      <div class="indicator" id="imageIndicator"></div>
+    </div>
+  </main>
+
+  <script>
+    const images = {
+      1: ['O.jpg'],
+      2: ['40.jpg'],
+      3: ['41.jpg'],
+      4: ['43.jpg', '44.jpg', '48.jpg'],
+      5: ['45.jpg']
+    };
+
+    const selector = document.getElementById("imageSelector");
+    const viewer = document.getElementById("imageViewer");
+    const prevBtn = document.getElementById("prevBtn");
+    const nextBtn = document.getElementById("nextBtn");
+    const indicator = document.getElementById("imageIndicator");
+
+    let currentIndex = 0;
+    let currentCategory = selector.value;
+
+    function updateImage() {
+      const currentImages = images[currentCategory];
+      viewer.style.opacity = 0;
+
+      setTimeout(() => {
+        viewer.src = currentImages[currentIndex];
+        viewer.style.opacity = 1;
+        indicator.textContent = `${currentIndex + 1} / ${currentImages.length}`;
+
+        const show = currentImages.length > 1;
+        prevBtn.style.display = nextBtn.style.display = show ? 'block' : 'none';
+      }, 200);
+    }
+
+    function changeCategory(category) {
+      currentCategory = category;
+      currentIndex = 0;
+      updateImage();
+    }
+
+    selector.addEventListener("change", () => {
+      changeCategory(selector.value);
+    });
+
+    prevBtn.addEventListener("click", () => {
+      const currentImages = images[currentCategory];
+      currentIndex = (currentIndex - 1 + currentImages.length) % currentImages.length;
+      updateImage();
+    });
+
+    nextBtn.addEventListener("click", () => {
+      const currentImages = images[currentCategory];
+      currentIndex = (currentIndex + 1) % currentImages.length;
+      updateImage();
+    });
+
+    // Inicializar al cargar
+    window.addEventListener("DOMContentLoaded", () => {
+      changeCategory(selector.value);
+    });
+  </script>
+
+</body>
+</html>

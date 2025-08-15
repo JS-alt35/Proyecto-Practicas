@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Visor de las ediciones especiales</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      height: 100%;
+      background-color: #000;
+      font-family: sans-serif;
+    }
+
+    body {
+      display: flex;
+      flex-direction: column;
+    }
+
+    header {
+      position: fixed;
+      top: 20px;
+      right: 20px;
+      z-index: 100;
+    }
+
+    select {
+      padding: 10px 14px;
+      font-size: 16px;
+      border: none;
+      border-radius: 8px;
+      background-color: #ffffffcc;
+      color: #333;
+      outline: none;
+      cursor: pointer;
+    }
+
+    main {
+      flex: 1;
+      height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    img {
+      max-width: 100%;
+      max-height: 100%;
+      object-fit: contain;
+      transition: opacity 0.3s ease;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <select id="imageSelector">
+      <option value="1">HALLOWEEN</option>
+    </select>
+  </header>
+
+  <main>
+    <img id="imageViewer" alt="Visor de imagen">
+  </main>
+
+  <script>
+    // Imágenes incrustadas como base64 (puedes pegar más grandes)
+    const images = {
+      1: '2.jpg', // <-- aquí va tu imagen base64
+    };
+
+    const selector = document.getElementById("imageSelector");
+    const viewer = document.getElementById("imageViewer");
+
+    selector.addEventListener("change", () => {
+      viewer.style.opacity = 0;
+      setTimeout(() => {
+        viewer.src = images[selector.value];
+        viewer.style.opacity = 1;
+      }, 200);
+    });
+
+    // Imagen inicial
+    window.addEventListener("DOMContentLoaded", () => {
+      viewer.src = images[selector.value];
+    });
+  </script>
+
+</body>
+</html>
